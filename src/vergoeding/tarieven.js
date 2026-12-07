@@ -1,7 +1,7 @@
 // Vergoedingsregels voor declaraties van medewerkers van de fictieve verzekeraar Veilig Verzekerd.
 // Alle bedragen in euro's.
 
-export const CATEGORIEEN = ['kilometers', 'ov', 'maaltijd', 'hotel', 'opleiding'];
+export const CATEGORIEEN = ['kilometers', 'ov', 'maaltijd', 'hotel', 'opleiding', 'thuiswerken'];
 
 // Kilometervergoeding: per gereden kilometer, maximaal 150 km per declaratie.
 export const KM_TARIEF = 0.23;
