@@ -21,3 +21,4 @@
 - Wijzig `.github/workflows/`, `.github/hooks/`, `.github/agents/` of `package.json` alleen als de taak daar expliciet om vraagt.
 - Push nooit naar `main`.
 - Log nooit een IBAN, ook niet als onderdeel van een object of foutmelding.
+- vergoeding-instructies: tarieven.js niet aanpassen om een test groen te krijgen
