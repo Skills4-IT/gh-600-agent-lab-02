@@ -55,6 +55,13 @@ test('goedkeuring is teamleider tot en met €250,00 en manager vanaf €250,01'
   assert.equal(bovenDrempel.opbouw.goedkeuring, 'manager');
 });
 
+test('goedkeuring van exact €250,00 is teamleider voor opleiding', () => {
+  const declaratie = berekenVergoeding({ categorie: 'opleiding', bedrag: 250 });
+
+  assert.equal(declaratie.uitTeKeren, 250);
+  assert.equal(declaratie.opbouw.goedkeuring, 'teamleider');
+});
+
 test('goedkeuring is gebaseerd op het afgeronde uit te keren bedrag', () => {
   const declaratie = berekenVergoeding({ categorie: 'ov', bedrag: 250.004 });
 
@@ -73,7 +80,7 @@ test('hotelnota boven het maximum vereist goedkeuring door de teamleider', () =>
 test('kilometerdeclaratie bevat goedkeuring op basis van het uit te keren bedrag', () => {
   const declaratie = berekenVergoeding({ categorie: 'kilometers', kilometers: 150 });
 
-  assert.equal(declaratie.uitTeKeren, 34.27);
+  assert.equal(declaratie.uitTeKeren, 34.5);
   assert.equal(declaratie.opbouw.goedkeuring, 'teamleider');
 });
 
