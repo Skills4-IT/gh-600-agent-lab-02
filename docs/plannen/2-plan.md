@@ -16,13 +16,21 @@ Voor issue #2 (US-102) bepalen wie een declaratie goedkeurt: `manager` bij een u
 3. Bereken in beide resultaatpaden van `berekenVergoeding` eerst het bestaande afgeronde `uitTeKeren`; voeg vervolgens `opbouw.goedkeuring` toe met `manager` uitsluitend als dit bedrag strikt groter is dan de constante, en anders `teamleider`. Behoud de bestaande resultaatvelden en berekeningen.
 4. Controleer de wijziging en laat een developer de implementatie en pull request reviewen.
 
+## Aanvullingen naar aanleiding van review
+
+1. Werk de branch bij door `main` erin te mergen en los eventuele conflicten op voordat je tests of berekeningen aanpast.
+2. Controleer na de merge de kilometervergoeding die in BUG-101 is gecorrigeerd. Werk eventuele verouderde kilometerbedragen in tests bij volgens de berekening op `main`; leid de verwachte bedragen af van de actuele regels en controleer ook `uitTeKeren`.
+3. Voeg naast de bestaande ov-grenstest een test toe voor exact €250,00 in een andere categorie zonder maximum van €250, bijvoorbeeld `opleiding`. Verwacht `teamleider`.
+4. Voer na de wijzigingen `npm run check` uit en werk de PR-beschrijving bij met de nieuwe uitvoer en resultaten.
+
 ## Tests
 
 - Controleer met `node --test test/vergoeding.test.js` dat de nieuwe tests vóór de implementatie falen en daarna slagen.
 - Test een niet-afgetopte categorie met €250,00 (`teamleider`) en €250,01 (`manager`), inclusief de waarde van `uitTeKeren`.
+- Test exact €250,00 in een andere categorie dan ov, bijvoorbeeld `opleiding`; verwacht `teamleider`.
 - Test een hotelnota van €300: `uitTeKeren` is €250, `afgetopt` is `true` en `goedkeuring` is `teamleider`.
-- Test ook een kilometerdeclaratie, inclusief het bestaande bedrag en `opbouw.goedkeuring`, en een bedrag dat bij afronding op de drempel uitkomt.
-- Voer na implementatie `npm run check` uit voor lint en de volledige testsuite; vermeld de resultaten in de pull request.
+- Test ook een kilometerdeclaratie met de actuele kilometervergoeding na BUG-101, inclusief de verwachte `uitTeKeren` en `opbouw.goedkeuring`, en een bedrag dat bij afronding op de drempel uitkomt.
+- Voer na implementatie `npm run check` uit voor lint en de volledige testsuite; vermeld de nieuwe uitvoer en resultaten in de PR-beschrijving.
 
 ## Buiten scope
 
